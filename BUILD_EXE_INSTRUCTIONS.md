@@ -1,72 +1,39 @@
-# Сборка discord_lastfm_tray.py в один .exe (Windows)
+## English
 
-Важно: PyInstaller собирает .exe **только на той ОС, под которую собираешь**
-(на Windows нужно собирать на Windows, кросс-компиляция с Linux/Mac не работает
-надёжно). Поэтому все шаги ниже выполняются прямо на твоём Windows-компьютере.
+# Building a .exe
 
-## 1. Установи зависимости
-
-Открой PowerShell или CMD в папке со скриптом и выполни:
+Can only be built on Windows (cross-building from Linux/Mac doesn't work).
 
 ```
-pip install pystray pillow requests pyinstaller
-```
-
-## 2. Собери .exe одной командой
-
-В той же папке, где лежит `discord_lastfm_tray.py`:
-
-```
+pip install pyinstaller
 pyinstaller --onefile --windowed --name "LastfmDiscordWidget" discord_lastfm_tray.py
 ```
 
-Что означают флаги:
-- `--onefile` — собрать всё в один .exe файл (а не папку с кучей файлов)
-- `--windowed` — не показывать чёрное окно консоли при запуске (аналог того, что раньше давал `pythonw`)
-- `--name` — как будет называться итоговый .exe
+Output file: `dist/LastfmDiscordWidget.exe`
 
-Сборка займёт минуту-две. Результат появится тут:
+**Keep `config.json` in the same folder as the `.exe`** — otherwise it'll be recreated on every run.
+
+Auto-start: `Win + R` → `shell:startup` → drop the `.exe` (or a shortcut to it) there.
+
+If Windows Defender flags the file — that's a known PyInstaller false positive, just add the `.exe` to your antivirus exclusions.
+
+---
+
+## Русский
+
+# Сборка в .exe
+
+Собирается только на Windows (кросс-сборка с Linux/Mac не работает).
 
 ```
-dist/LastfmDiscordWidget.exe
+pip install pyinstaller
+pyinstaller --onefile --windowed --name "LastfmDiscordWidget" discord_lastfm_tray.py
 ```
 
-## 3. Первый запуск .exe
+Готовый файл: `dist/LastfmDiscordWidget.exe`
 
-Просто дважды кликни `LastfmDiscordWidget.exe`.
+**Держи `config.json` в одной папке с `.exe`** — иначе он создастся заново при каждом запуске.
 
-При первом запуске он создаст `config.json` **рядом с .exe** (в той же папке
-`dist`) и попытается открыть его в редакторе — впиши туда свои данные
-(lastfm_api_key, lastfm_username, discord_application_id, discord_user_id,
-discord_bot_token), сохрани файл. Дальше просто следи за иконкой в трее.
+Автозапуск: `Win + R` → `shell:startup` → закинь туда `.exe` или ярлык на него.
 
-Если файл не откроется автоматически — просто открой `dist/config.json`
-вручную любым текстовым редактором (Блокнот подойдёт).
-
-## 4. Автозапуск при старте Windows
-
-Проще всего:
-
-1. `Win + R` → `shell:startup` → откроется папка автозагрузки
-2. Скопируй туда `LastfmDiscordWidget.exe` (или создай ярлык на него,
-   правой кнопкой → "Отправить" → "Рабочий стол (создать ярлык)", а сам
-   ярлык уже перетащи в папку автозагрузки)
-
-Теперь при каждом включении компьютера иконка сама появится в трее.
-
-## Важные нюансы
-
-- **Держи config.json рядом с .exe** — если перенесёшь только .exe в другое
-  место без config.json, при запуске он создаст новый пустой конфиг и
-  попросит данные заново
-- Некоторые антивирусы/Windows Defender **ругаются на непонятные .exe от
-  PyInstaller** (ложное срабатывание, это известная особенность PyInstaller,
-  а не то, что в файле реально что-то вредоносное) — если это произойдёт,
-  надо будет добавить файл в исключения антивируса
-- Если захочешь поменять код скрипта — правь `discord_lastfm_tray.py` и
-  пересобирай .exe командой из шага 2 заново (файл в `dist` перезапишется)
-- Иконка трея сейчас — просто сгенерированный кружок с нотой. Если захочешь
-  красивую кастомную иконку (.ico файл) — могу поправить код, чтобы он
-  подгружал `icon.ico` из папки рядом со скриптом, тогда через
-  `--icon=icon.ico` в команде pyinstaller .exe тоже получит красивую иконку
-  и в проводнике, не только в трее
+Если Windows Defender ругается на файл — это ложное срабатывание, характерное для PyInstaller, добавь `.exe` в исключения.
