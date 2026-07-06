@@ -2,8 +2,8 @@
 This repository contains a Windows tray app that sets up and keeps updated a [Last.FM](https://www.last.fm) widget on your Discord profile, showing your scrobbles, artists, tracks, albums, top track and top album.
 
 Instructions are available in two languages:
--  [English instructions](InfoEU.md)
--  [Русская инструкция](infoRU.md)
+-  [English instructions](INFOEN.md)
+-  [Русская инструкция](INFORU.md)
 
 Big thanks to [TroubleChute](https://hub.tcno.co/discord/widgets/) for making a post about this and for making a [video tutorial](https://www.youtube.com/watch?v=CzOAaizTn_w&t=222s) as well.
 
