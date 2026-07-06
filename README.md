@@ -29,7 +29,7 @@ A [Last.fm API account](https://last.fm/api/account/create)
 
 ## Resources
 - [TroubleChutes' Blog Post](https://hub.tcno.co/discord/widgets/)
-- [TroubleChutes' YouTube video on Widgets](https://www.youtube.com/watch?v=CzOAaizTn_w&t=222s)
+- [TroubleChutes' YouTube video on Widgets](https://www.youtube.com/watch?v=CzOAaizTn)
 - [Chloe Cinders' Blog Post](https://chloecinders.com/blog/discord-widgets)
 - [No Text To Speech's YouTube video on Widgets](https://www.youtube.com/watch?v=gYv7D83u7yQ)
 - [Discord Developer Portal](https://discord.com/developers/applications)
