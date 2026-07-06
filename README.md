@@ -30,8 +30,8 @@ A [Last.fm API account](https://last.fm/api/account/create)
 | `discord_lastfm_tray.py` | Main app — tray icon + background auto-updater |
 | `requirements.txt` | Python dependencies |
 | `BUILD_EXE_INSTRUCTIONS.md` | How to package the tray app into a single `.exe` |
-| `InfoEU.md` | Full setup instructions (English) |
-| `infoRU.md` | Полная инструкция по установке (Русский) |
+| `InfoEN.md` | Full setup instructions (English) |
+| `InfoRU.md` | Полная инструкция по установке (Русский) |
 
 ## Resources
 - [TroubleChutes' Blog Post](https://hub.tcno.co/discord/widgets/)
