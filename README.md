@@ -17,13 +17,14 @@ A [Last.fm API account](https://last.fm/api/account/create)
 | File | Purpose |
 |---|---|
 | `discord_lastfm_tray.py` | Main app — tray icon + background auto-updater |
-| `discord_lastfm_widget.py` | Earlier console-only version (no tray icon) |
 | `requirements.txt` | Python dependencies |
 | `BUILD_EXE_INSTRUCTIONS.md` | How to package the tray app into a single `.exe` |
 | `InfoEU.md` | Full setup instructions (English) |
 | `infoRU.md` | Полная инструкция по установке (Русский) |
 
 ## Resources
+- [TroubleChutes' Blog Post](https://hub.tcno.co/discord/widgets/)
+- [TroubleChutes' YouTube video on Widgets](https://www.youtube.com/watch?v=CzOAaizTn_w&t=222s)
 - [Chloe Cinders' Blog Post](https://chloecinders.com/blog/discord-widgets)
 - [No Text To Speech's YouTube video on Widgets](https://www.youtube.com/watch?v=gYv7D83u7yQ)
 - [Discord Developer Portal](https://discord.com/developers/applications)
