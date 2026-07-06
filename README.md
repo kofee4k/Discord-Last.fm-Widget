@@ -22,7 +22,7 @@ And credits to [author](https://www.figma.com/community/file/817778012095458763)
 Python 3.10+
 `requests`, `Pillow`, `pystray` (see `requirements.txt` — `pip install -r requirements.txt`)
 A Discord [developer application](https://discord.com/developers/applications)
-A [Last.fm API account](https://last.fm/api/account/create)
+and [Last.fm API account](https://last.fm/api/account/create)
 
 ## Project Files
 | File | Purpose |
