@@ -6,7 +6,7 @@
 This repository contains a Windows tray app that sets up and keeps updated a [Last.FM](https://www.last.fm) widget on your Discord profile, showing your scrobbles, artists, tracks, albums, top track and top album.
 
 ## Getting Started
-You have two options:
+You have three options:
 - **Run it from source** — just run `discord_lastfm_tray.py` with Python (requires Python + the dependencies in `requirements.txt`)
 - **Build it yourself** — package it into a standalone `.exe` (see `BUILD_EXE_INSTRUCTIONS.md`)
 - **Download a prebuilt `.exe`** from the [Releases](../../releases) page — no Python or dependencies required, just run it
