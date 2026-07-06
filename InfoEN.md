@@ -27,9 +27,6 @@ Lives in the system tray next to the clock.
 | `config.json` | Settings and keys/tokens (auto-created on first run) |
 | `BUILD_EXE_INSTRUCTIONS.md` | How to build a `.exe` with PyInstaller |
 
-For everyday use, `discord_lastfm_tray.py` is all you need — the other
-script are supporting/intermediate version.
-
 ### Installation
 
 ```
