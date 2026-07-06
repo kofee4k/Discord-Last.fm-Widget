@@ -110,7 +110,7 @@ if you're running it via `python`/`pythonw`).
 
 1. **Discord widgets v2** is an undocumented, experimental feature.
    Through an Application in the Developer Portal plus the
-   `22026-03-widget-config-editor` experiment enabled via
+   `2026-03-widget-config-editor` experiment enabled via
    devtools, a visual widget editor becomes available where you define
    fields (type `String`/`Number` and a name)
 2. Real data is pushed with a PATCH request to
