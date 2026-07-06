@@ -25,13 +25,12 @@ with your current scrobble count, right-click for the settings menu.
 | File | Purpose |
 |---|---|
 | `discord_lastfm_tray.py` | Main app (tray icon + background updater) |
-| `lastfm_stats.py` | Standalone script for a one-off check of your Last.fm stats from the console |
 | `discord_lastfm_widget.py` | Earlier version without a tray icon — just a console script with a loop |
 | `config.json` | Settings and keys/tokens (auto-created on first run) |
 | `BUILD_EXE_INSTRUCTIONS.md` | How to build a `.exe` with PyInstaller |
 
 For everyday use, `discord_lastfm_tray.py` is all you need — the other
-scripts are supporting/intermediate versions.
+script are supporting/intermediate version.
 
 ### Installation
 
@@ -81,10 +80,6 @@ needed.
 - **discord_bot_token** — the bot token from the Bot tab of your
   application in the Developer Portal
 
-⚠️ **discord_bot_token is a secret.** Don't share this file or commit it
-anywhere public (e.g. a public repo) — anyone with this token can
-control your Discord application.
-
 ### Tray menu (right-click the icon)
 
 - **Status** (top line, not clickable) — result of the last update:
@@ -95,9 +90,6 @@ control your Discord application.
 - **Open settings (config.json)** — opens the settings file in your
   default editor
 - **Exit** — closes the app
-
-Hovering over the icon itself (no click) shows a short tooltip with your
-current scrobble count — a quick way to confirm everything's alive.
 
 ### Building a single .exe (optional)
 
@@ -147,5 +139,3 @@ if you're running it via `python`/`pythonw`).
 Very light: ~25–40 MB RAM, close to 0% CPU while idle (the script is
 only active for a fraction of a second per update cycle, sleeping the
 rest of the time), a few KB of network traffic per cycle.
-
-[↑ back to language switcher](#-русский--english)
