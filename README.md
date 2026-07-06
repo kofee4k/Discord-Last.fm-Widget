@@ -24,10 +24,10 @@ A [Last.fm API account](https://last.fm/api/account/create)
 | `infoRU.md` | Полная инструкция по установке (Русский) |
 
 ## Resources
-[Chloe Cinders' Blog Post](https://chloecinders.com/blog/discord-widgets)
-[No Text To Speech's YouTube video on Widgets](https://www.youtube.com/watch?v=gYv7D83u7yQ)
-[Discord Developer Portal](https://discord.com/developers/applications)
-[Last.FM API Account Creation](https://last.fm/api/account/create)
+- [Chloe Cinders' Blog Post](https://chloecinders.com/blog/discord-widgets)
+- [No Text To Speech's YouTube video on Widgets](https://www.youtube.com/watch?v=gYv7D83u7yQ)
+- [Discord Developer Portal](https://discord.com/developers/applications)
+- [Last.FM API Account Creation](https://last.fm/api/account/create)
 
 ## Automatic Stat Updates
 Unlike a plain scheduled script, this project ships with its own tray app (`discord_lastfm_tray.py`) — it runs continuously in the background and updates the widget on a timer you control (1/5/15/30/60 min) right from the tray menu, no Task Scheduler needed. Hovering over the tray icon shows your current scrobble count, so you can tell at a glance that it's still running.
