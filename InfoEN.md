@@ -4,10 +4,9 @@
 
 A Windows tray app that pulls stats from Last.fm (scrobbles, artists,
 tracks, albums, top track, top album) and automatically pushes them into
-a custom Discord profile widget (the experimental widgets v2 feature).
+a custom Discord profile widget.
 
-Lives in the system tray next to the clock: hover for a quick tooltip
-with your current scrobble count, right-click for the settings menu.
+Lives in the system tray next to the clock.
 
 ### Features
 
@@ -25,7 +24,6 @@ with your current scrobble count, right-click for the settings menu.
 | File | Purpose |
 |---|---|
 | `discord_lastfm_tray.py` | Main app (tray icon + background updater) |
-| `discord_lastfm_widget.py` | Earlier version without a tray icon — just a console script with a loop |
 | `config.json` | Settings and keys/tokens (auto-created on first run) |
 | `BUILD_EXE_INSTRUCTIONS.md` | How to build a `.exe` with PyInstaller |
 
@@ -108,11 +106,11 @@ The resulting file will be at `dist/LastfmDiscordWidget.exe`. Keep
 `Win + R` → `shell:startup` → drop the `.exe` there (or a shortcut to it,
 if you're running it via `python`/`pythonw`).
 
-### How it works under the hood
+### How it works
 
 1. **Discord widgets v2** is an undocumented, experimental feature.
    Through an Application in the Developer Portal plus the
-   `2026-03-application-widget-v2-renderer` experiment enabled via
+   `22026-03-widget-config-editor` experiment enabled via
    devtools, a visual widget editor becomes available where you define
    fields (type `String`/`Number` and a name)
 2. Real data is pushed with a PATCH request to
