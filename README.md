@@ -15,7 +15,7 @@ Instructions are available in two languages:
 -  [English instructions](InfoEN.md)
 -  [Русская инструкция](InfoRU.md)
 
-Big thanks to TroubleChute for making a [post about this](https://hub.tcno.co/discord/widgets/) and for making a [video tutorial](https://www.youtube.com/watch?v=CzOAaizTn_w&t=222s) as well.
+Big thanks to TroubleChute for making a [post about this](https://hub.tcno.co/discord/widgets/) and for making a [video tutorial](https://youtu.be/CzOAaizTn_w?si=qxoj1zZcvrvS_BO6) as well.
 And credits to [author](https://www.figma.com/community/file/817778012095458763) of icons i used in this widget.
 
 ## Requirements
