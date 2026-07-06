@@ -37,9 +37,3 @@ A [Last.fm API account](https://last.fm/api/account/create)
 
 ## Automatic Stat Updates
 Unlike a plain scheduled script, this project ships with its own tray app (`discord_lastfm_tray.py`) — it runs continuously in the background and updates the widget on a timer you control (1/5/15/30/60 min) right from the tray menu, no Task Scheduler needed.
-
-If you'd rather run it the "classic" way (a scheduled script instead of a persistent tray app), these guides cover that approach:
-### [Windows](https://community.esri.com/t5/python-documents/schedule-a-python-script-using-windows-task/ta-p/915861) 
-### [macOS + Linux](https://www.advsyscon.com/blog/python-job-scheduling/)
-
-For full setup steps, pick your language above: [English](InfoEU.md) / [Русский](infoRU.md).
