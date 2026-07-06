@@ -1,4 +1,8 @@
+
+
 # Discord Last.fm Widget
+![Widget preview](assets/WidgetPreview.png)
+
 This repository contains a Windows tray app that sets up and keeps updated a [Last.FM](https://www.last.fm) widget on your Discord profile, showing your scrobbles, artists, tracks, albums, top track and top album.
 
 Instructions are available in two languages:
