@@ -78,6 +78,28 @@ needed.
 - **discord_bot_token** — the bot token from the Bot tab of your
   application in the Developer Portal
 
+## Setting Up Fields in the Discord Widget Editor
+ 
+The script sends data matched by the **exact field name** (`name`) you set in the widget editor. If the name doesn't match character-for-character (including case), that field simply won't update.
+ 
+Create exactly these 6 fields in the editor (`Widget → Sample Data → Add Field`), **all with type `String`**:
+ 
+| Field name — type it exactly like this | Type | What gets sent |
+|---|---|---|
+| `num of scrobbles` | String | Total scrobble count |
+| `num of artists` | String | Number of unique artists |
+| `num of tracks` | String | Number of unique tracks |
+| `num of albums` | String | Number of unique albums |
+| `name of song` | String | Your most-scrobbled track |
+| `name of album` | String | Your most-scrobbled album |
+
+![SampleData](assets/WidgetSampleData.png)
+ 
+⚠️ Important:
+- **All** fields must be type **String**, not Number — otherwise the data won't render (see "Known limitations")
+- Field names are case-sensitive and must match `build_payload()` in `discord_lastfm_tray.py` exactly
+- If you want to rename a field (e.g. `num of scrobbles` → `total scrobbles`), rename it **both** in the editor **and** in `build_payload()` — otherwise the link between them breaks
+
 ### Tray menu (right-click the icon)
 
 - **Status** (top line, not clickable) — result of the last update:
