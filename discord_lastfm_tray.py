@@ -2,6 +2,7 @@ import os
 import sys
 import json
 import time
+import re
 import threading
 import subprocess
 import traceback
@@ -10,6 +11,7 @@ import requests
 
 from PIL import Image, ImageDraw
 import pystray
+
 
 
 BASE_DIR = (
@@ -36,7 +38,6 @@ DISCORD_API_URL = (
 )
 
 AVAILABLE_INTERVALS = [1, 5, 15, 30, 60]
-
 
 
 def load_config():
@@ -71,7 +72,6 @@ def open_config_in_editor():
 
 
 def format_exception_details(e):
-    """Full error text: traceback + the server's response body, if any"""
     details = traceback.format_exc()
 
     response = getattr(e, "response", None)
@@ -85,9 +85,15 @@ def format_exception_details(e):
     return details
 
 
+def redact_secrets(text):
+    text = re.sub(r'(api_key=)[^&\s"\'\\]+', r'\1***HIDDEN***', text)
+    text = re.sub(r'(Bot\s+)[A-Za-z0-9_\-\.]+', r'\1***HIDDEN***', text)
+    return text
+
+
 def log_error(details):
-    """Appends an error to error.log next to the app (silently ignores failures)"""
     try:
+        details = redact_secrets(details)
         timestamp = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
         with open(LOG_PATH, "a", encoding="utf-8") as f:
             f.write(f"\n[{timestamp}]\n{details}\n{'-' * 60}\n")
@@ -97,7 +103,6 @@ def log_error(details):
 
 def open_log_in_editor():
     if not os.path.exists(LOG_PATH):
-        # Create an empty file so there's something to open if no errors happened yet
         with open(LOG_PATH, "a", encoding="utf-8"):
             pass
 
@@ -107,6 +112,7 @@ def open_log_in_editor():
         subprocess.run(["open", LOG_PATH])
     else:
         subprocess.run(["xdg-open", LOG_PATH])
+
 
 
 def lastfm_call(cfg, method, extra_params=None):
@@ -224,11 +230,12 @@ def config_is_complete(cfg):
     return all(cfg.get(key) for key in required)
 
 
+
 class Worker:
     def __init__(self, on_update=None):
         self.last_status = "Waiting for the first update..."
         self.last_error = None
-        self.on_update = on_update  # callback(text) -> update the icon tooltip
+        self.on_update = on_update
         self._stop_event = threading.Event()
         self._force_update_event = threading.Event()
         self._thread = threading.Thread(target=self._run, daemon=True)
@@ -284,7 +291,7 @@ def make_icon_image(active=True):
     img = Image.new("RGBA", (size, size), (0, 0, 0, 0))
     draw = ImageDraw.Draw(img)
 
-    color = (88, 101, 242, 255) if active else (128, 128, 128, 255) 
+    color = (88, 101, 242, 255) if active else (128, 128, 128, 255)
     draw.ellipse((4, 4, size - 4, size - 4), fill=color)
 
     draw.ellipse((22, 34, 32, 44), fill="white")
