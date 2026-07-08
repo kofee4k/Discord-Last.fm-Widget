@@ -4,10 +4,13 @@ import json
 import time
 import threading
 import subprocess
+import traceback
+from datetime import datetime
 import requests
 
 from PIL import Image, ImageDraw
 import pystray
+
 
 BASE_DIR = (
     os.path.dirname(os.path.abspath(sys.executable))
@@ -15,6 +18,7 @@ BASE_DIR = (
     else os.path.dirname(os.path.abspath(__file__))
 )
 CONFIG_PATH = os.path.join(BASE_DIR, "config.json")
+LOG_PATH = os.path.join(BASE_DIR, "error.log")
 
 DEFAULT_CONFIG = {
     "lastfm_api_key": "",
@@ -32,6 +36,8 @@ DISCORD_API_URL = (
 )
 
 AVAILABLE_INTERVALS = [1, 5, 15, 30, 60]
+
+
 
 def load_config():
     if not os.path.exists(CONFIG_PATH):
@@ -62,6 +68,45 @@ def open_config_in_editor():
     else:
         subprocess.run(["xdg-open", CONFIG_PATH])
 
+
+
+def format_exception_details(e):
+    """Full error text: traceback + the server's response body, if any"""
+    details = traceback.format_exc()
+
+    response = getattr(e, "response", None)
+    if response is not None:
+        try:
+            details += f"\nResponse status: {response.status_code}"
+            details += f"\nResponse body: {response.text}"
+        except Exception:
+            pass
+
+    return details
+
+
+def log_error(details):
+    """Appends an error to error.log next to the app (silently ignores failures)"""
+    try:
+        timestamp = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+        with open(LOG_PATH, "a", encoding="utf-8") as f:
+            f.write(f"\n[{timestamp}]\n{details}\n{'-' * 60}\n")
+    except Exception:
+        pass
+
+
+def open_log_in_editor():
+    if not os.path.exists(LOG_PATH):
+        # Create an empty file so there's something to open if no errors happened yet
+        with open(LOG_PATH, "a", encoding="utf-8"):
+            pass
+
+    if sys.platform.startswith("win"):
+        os.startfile(LOG_PATH)
+    elif sys.platform == "darwin":
+        subprocess.run(["open", LOG_PATH])
+    else:
+        subprocess.run(["xdg-open", LOG_PATH])
 
 
 def lastfm_call(cfg, method, extra_params=None):
@@ -179,11 +224,11 @@ def config_is_complete(cfg):
     return all(cfg.get(key) for key in required)
 
 
-
 class Worker:
-    def __init__(self):
+    def __init__(self, on_update=None):
         self.last_status = "Waiting for the first update..."
         self.last_error = None
+        self.on_update = on_update  # callback(text) -> update the icon tooltip
         self._stop_event = threading.Event()
         self._force_update_event = threading.Event()
         self._thread = threading.Thread(target=self._run, daemon=True)
@@ -212,19 +257,26 @@ class Worker:
                         f"Updated: {stats['scrobbles']:,} scrobbles | "
                         f"{stats['top_track']}"
                     )
+                    if self.on_update:
+                        self.on_update(f"Scrobbles: {stats['scrobbles']:,}")
                 except Exception as e:
                     self.last_error = str(e)
                     self.last_status = f"Error: {e}"
+                    log_error(format_exception_details(e))
+                    if self.on_update:
+                        self.on_update("Discord Last.fm Widget — update error")
             elif not cfg["enabled"]:
-                self.last_status = "Update disabled"
+                self.last_status = "Auto-update disabled"
+                if self.on_update:
+                    self.on_update("Discord Last.fm Widget — disabled")
             else:
-                self.last_status = "Fill out config.json"
+                self.last_status = "Fill in config.json (keys/tokens)"
+                if self.on_update:
+                    self.on_update("Discord Last.fm Widget — not configured")
 
             interval_seconds = max(1, cfg["update_interval_minutes"]) * 60
             self._force_update_event.wait(timeout=interval_seconds)
             self._force_update_event.clear()
-
-
 
 
 def make_icon_image(active=True):
@@ -232,7 +284,7 @@ def make_icon_image(active=True):
     img = Image.new("RGBA", (size, size), (0, 0, 0, 0))
     draw = ImageDraw.Draw(img)
 
-    color = (88, 101, 242, 255) if active else (128, 128, 128, 255)  # discord blurple / grey
+    color = (88, 101, 242, 255) if active else (128, 128, 128, 255) 
     draw.ellipse((4, 4, size - 4, size - 4), fill=color)
 
     draw.ellipse((22, 34, 32, 44), fill="white")
@@ -267,6 +319,9 @@ def build_menu(worker: Worker, icon: pystray.Icon):
     def on_open_config(icon_, item):
         open_config_in_editor()
 
+    def on_open_log(icon_, item):
+        open_log_in_editor()
+
     def on_quit(icon_, item):
         worker.stop()
         icon.stop()
@@ -285,14 +340,15 @@ def build_menu(worker: Worker, icon: pystray.Icon):
         pystray.MenuItem(lambda item: worker.last_status, None, enabled=False),
         pystray.Menu.SEPARATOR,
         pystray.MenuItem(
-            "Auto-update is enabled",
+            "Auto-update enabled",
             on_toggle_enabled,
             checked=lambda item: load_config()["enabled"],
         ),
-        pystray.MenuItem("Interval updates", pystray.Menu(*interval_items)),
+        pystray.MenuItem("Update interval", pystray.Menu(*interval_items)),
         pystray.MenuItem("Update now", on_force_update),
         pystray.Menu.SEPARATOR,
         pystray.MenuItem("Open settings (config.json)", on_open_config),
+        pystray.MenuItem("Open error log (error.log)", on_open_log),
         pystray.MenuItem("Exit", on_quit),
     )
 
@@ -303,14 +359,18 @@ def main():
     if not config_is_complete(cfg):
         open_config_in_editor()
 
-    worker = Worker()
-    worker.start()
-
     icon = pystray.Icon(
         "discord_lastfm_widget",
         make_icon_image(active=cfg["enabled"]),
         "Discord Last.fm Widget",
     )
+
+    def update_tooltip(text):
+        icon.title = text
+
+    worker = Worker(on_update=update_tooltip)
+    worker.start()
+
     icon.menu = build_menu(worker, icon)
     icon.run()
 
