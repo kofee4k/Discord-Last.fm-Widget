@@ -1,6 +1,8 @@
 # ⚠️ This app requires a Pro account. Make sure you have one before getting started.
 From the 1st December, holding a Last.fm API key will require a Last.fm Pro subscription. Creating a new key will require a Pro account, and existing keys without it will stop working until you subscribe
 
+**Coming soon:** a new version with no API keys needed. Just install and go.
+
 # Discord Last.fm Widget
 ![Widget preview](assets/WidgetPreview.png)
 
