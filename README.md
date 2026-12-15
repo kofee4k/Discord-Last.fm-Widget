@@ -1,4 +1,3 @@
-[!IMPORTANT]
 > A Pro account is required to use this app.
 
 From the 1st December, holding a Last.fm API key will require a Last.fm Pro subscription. Creating a new key will require a Pro account, and existing keys without it will stop working until you subscribe
